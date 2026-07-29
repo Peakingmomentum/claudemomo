@@ -132,6 +132,21 @@ Set `META_ACCESS_TOKEN` and `META_AD_ACCOUNT_ID` to give workers the `meta_ads_*
 
 ---
 
+## Work In Progress: Meta Ads Integration (PR #6)
+
+**Status as of this writing:** open, draft, mergeable, no CI configured, no review comments. Not yet merged.
+
+- **Branch:** `claude/meta-api-ads-integration-4gjdeq`
+- **PR:** [Peakingmomentum/claudemomo#6](https://github.com/Peakingmomentum/claudemomo/pull/6) — "Add Meta Marketing API integration for running ad campaigns"
+- **What's done:** `src/meta-ads.ts` (Marketing API client) + `meta_ads_*` tools wired into `src/worker.ts`, `npm run typecheck` and `npm run build` both pass. See the "Meta Ads" section above for the full setup/usage docs — that content is already final, not draft.
+- **What's still open (from the PR's test plan):**
+  - [ ] End-to-end test against a real (test) ad account: `meta_ads_create_campaign` → `meta_ads_create_ad_set` → `meta_ads_create_creative` → `meta_ads_create_ad` → `meta_ads_get_insights`. Requires `META_ACCESS_TOKEN` + `META_AD_ACCOUNT_ID` for an actual Meta Business Manager system user (see setup steps above) — this can't be done without live credentials.
+  - [ ] Confirm the `meta_ads_*` tools are absent from the worker's toolset when those env vars are unset.
+  - The PR is still marked **draft** — mark it ready for review once the above is verified, or merge as-is if a human reviewer decides the guardrails are sufficient without live-account testing.
+- **A background PR-watch loop (hourly check-in) was running against this PR but has been cancelled per user request (2026-07-29).** No automated check-in is currently scheduled. Whoever picks this up should manually check PR #6's status, CI, and review comments going forward, or set up a new watch if needed.
+
+---
+
 ## Branch Strategy
 
 - **Feature development:** Always work on a dedicated branch, never commit directly to `main`.
